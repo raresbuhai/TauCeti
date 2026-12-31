@@ -57,8 +57,9 @@ two steps. The Airy kernel is the Gram kernel of the translates `Ai(· + x)` in 
 
 The GOE Tracy–Widom distribution function is defined by `F₁(s) = √F₂(s) exp(-½ ∫ₛ^∞ q(x) dx)`
 (`TauCeti.tracyWidomOne`). It is the limiting distribution function of the rescaled largest
-eigenvalue `N^{2/3} (λ_max - 2)` of the `N × N` GOE along even `N → ∞`, as proved in
-`TauCeti.Probability.RandomMatrices.GaussianEnsemble.LargestEigenvalue.Orthogonal.EvenSize`.
+eigenvalue `N^{2/3} (λ_max - 2)` of the `N × N` GOE. That limit theorem, the strict monotonicity of
+`F₁` and its limit `0` at `-∞` are proved in
+`TauCeti.Probability.RandomMatrices.GaussianEnsemble.LargestEigenvalue.Orthogonal.TracyWidom`.
 
 ## Main definitions
 

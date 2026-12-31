@@ -81,6 +81,9 @@ permutations of the coordinates, gives the decreasing chamber mass `1 / n!`.
   `TauCeti.Probability.hasLaw_iSup_eigenvalues_gaussianEnsemble`: the largest eigenvalue of
   `TauCeti.Probability.gaussianEnsemble β n` is a measurable function of the array, and for
   `β = 1, 2` it has the law of the largest particle of the Gaussian beta gas.
+* `TauCeti.Probability.iSup_eigenvalues_gaussianEnsemble_one_eq_iSup_orderedEigenvalues_goeMatrix`:
+  the largest eigenvalue of `TauCeti.Probability.gaussianEnsemble 1 n g` is that of the real
+  symmetric matrix `TauCeti.Probability.goeMatrix n g`.
 * `ProbabilityTheory.HasLaw.measureReal_iSup_eigenvalues_gaussianEnsemble_le`: for `β = 1, 2` the
   largest eigenvalue is at most `t` with the probability that all particles of the Hermite ensemble
   are at most `t`.
@@ -281,6 +284,15 @@ theorem eigenvalues₀_gaussianEnsemble_one_eq_orderedEigenvalues_goeMatrix
       (map_ofReal_coe_goeMatrix n g).symm ?_).trans ?_)
   · simpa using isHermitian_gaussianEnsemble 1 n g
   · exact (isHermitian_coe (goeMatrix n g)).eigenvalues₀_map_algebraMap _
+
+/-- The largest eigenvalue of `TauCeti.Probability.gaussianEnsemble 1 n g` is the largest ordered
+eigenvalue of the real symmetric matrix `TauCeti.Probability.goeMatrix n g`. -/
+theorem iSup_eigenvalues_gaussianEnsemble_one_eq_iSup_orderedEigenvalues_goeMatrix
+    (g : Fin n × Fin n → ℝ) : ⨆ i, (isHermitian_gaussianEnsemble 1 n g).eigenvalues i =
+      ⨆ i, orderedEigenvalues (goeMatrix n g) i := by
+  rw [← eigenvalues₀_gaussianEnsemble_one_eq_orderedEigenvalues_goeMatrix]
+  exact IsHermitian.apply_eigenvalues_eq (F := fun x : Fin n → ℝ ↦ ⨆ i, x i)
+    (fun σ x ↦ σ.surjective.iSup_comp x) _
 
 /-- The decreasing eigenvalues of `TauCeti.Probability.gaussianEnsemble 2 n g` are the ordered
 eigenvalues of the Hermitian matrix `TauCeti.Probability.gueMatrix n g`. -/

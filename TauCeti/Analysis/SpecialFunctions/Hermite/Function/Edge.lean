@@ -62,8 +62,8 @@ normalized integrand is dominated by `exp(-τ²/2)`.
 * `TauCeti.exists_abs_edgeHermiteFunction_self_le`: the uniform exponential bound on half-lines;
 * `TauCeti.edgeShift_eq_iff`, `TauCeti.edgeShift_self`, `TauCeti.edgeShift_edgeShift`: the
   characteristic property of the change of the edge variable, and its composition;
-* `TauCeti.tendsto_edgeShift_add_one` shows that shifting the edge coordinate from size `n + 1`
-  to size `n` preserves its limit;
+* `TauCeti.tendsto_edgeShift_add_one`, `TauCeti.tendsto_edgeShift_add_one_left`: the change of the
+  edge variable between the neighbouring sizes `x` and `x + 1` tends to the identity as `x → ∞`;
 * `TauCeti.edgeHermiteFunction_eq_mul_dilatedHermiteFunction`,
   `TauCeti.superexponentialDecay_edgeHermiteFunction`: the rescaled functions are multiples of
   translates of dilated Hermite functions, and decay superexponentially;
@@ -864,6 +864,19 @@ theorem tendsto_edgeShift_add_one (σ₀ : ℝ) :
   rw [mul_zero, zero_add, inv_one, one_mul] at h
   refine h.congr fun p ↦ ?_
   simp only [edgeShift, Function.comp_apply, inv_div]
+  ring
+
+/-- The edge variables at the sizes `x + 1` and `x` agree in the limit `x → ∞`. -/
+theorem tendsto_edgeShift_add_one_left (σ₀ : ℝ) :
+    Tendsto (fun p : ℝ × ℝ ↦ edgeShift (p.1 + 1) p.1 p.2) (atTop ×ˢ 𝓝 σ₀) (𝓝 σ₀) := by
+  have hr := Real.tendsto_add_one_rpow_div_rpow (1 / 6)
+  have h := (((hr.mul tendsto_rpow_mul_sqrt_sub).const_mul (-2)).comp
+    (tendsto_fst (g := 𝓝 σ₀))).add ((hr.comp tendsto_fst).mul tendsto_snd)
+  rw [mul_zero, mul_zero, zero_add, one_mul] at h
+  refine h.congr' (((eventually_gt_atTop 0).prod_inl _).mono fun p hp ↦ ?_)
+  have hp' : p.1 ^ (1 / 6 : ℝ) ≠ 0 := (Real.rpow_pos_of_pos hp _).ne'
+  simp only [edgeShift, Function.comp_apply]
+  field_simp
   ring
 
 /-- The rescaled Hermite function of index `m` at the centre `√(2(m+1))` is a rescaled Hermite
